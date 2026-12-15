@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="dsGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22D3EE" />
+      <stop offset="1" stop-color="#3B82F6" />
+    </linearGradient>
+  </defs>
+  <path
+    d="M32 5L10 14.5V30.5C10 44.4 19.4 56.5 32 60C44.6 56.5 54 44.4 54 30.5V14.5L32 5Z"
+    fill="#0A101F"
+    stroke="url(#dsGrad)"
+    stroke-width="3"
+  />
+  <circle cx="32" cy="31" r="10" stroke="#22D3EE" stroke-width="2.5" />
+  <circle cx="32" cy="31" r="4" fill="#3B82F6" />
+</svg>
