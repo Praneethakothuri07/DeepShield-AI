@@ -19,9 +19,12 @@ DEFAULT_SETTINGS: Dict[str, Any] = {
 
 @contextmanager
 def get_connection() -> Generator[sqlite3.Connection, None, None]:
-    """Yield a SQLite connection with row dictionary access enabled."""
+    """Yield a SQLite connection with row dictionary access and WAL concurrency enabled."""
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(str(DB_PATH), check_same_thread=False)
     conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA journal_mode=WAL;")
+    conn.execute("PRAGMA busy_timeout=5000;")
     try:
         yield conn
         conn.commit()
@@ -34,6 +37,7 @@ def get_connection() -> Generator[sqlite3.Connection, None, None]:
 
 def init_db() -> None:
     """Create database tables and default settings if they do not exist."""
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     with get_connection() as conn:
         conn.execute(
             """

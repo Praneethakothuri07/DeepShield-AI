@@ -93,6 +93,31 @@ Open `http://localhost:5173` in your browser. Vite automatically proxies `/api/*
 
 ---
 
+## Deploying as a Single Web Service on Render (Docker)
+
+DeepShield AI ships with a multi-stage [`Dockerfile`](Dockerfile) that builds the React/Vite production bundle and serves both the frontend SPA and FastAPI API from one public Render URL.
+
+1. Push the repository to GitHub/GitLab.
+2. In Render, create a **New Web Service** connected to your repository and select **Docker** as the runtime.
+3. Leave the **Health Check Path** set to `/api/health`.
+4. Render automatically injects `PORT`; the container binds to `0.0.0.0:${PORT}` and serves:
+   - React SPA on `/` (with client-side route fallback)
+   - Static Vite assets on `/assets/*`
+   - All FastAPI endpoints on `/api/*` (and OpenAPI docs on `/docs`)
+5. *(Optional)* To persist SQLite history across redeploys, attach a Render **Persistent Disk** (for example mounted at `/var/data`) and set:
+   - `DEEPSHIELD_DB_PATH=/var/data/deepshield.db`
+
+### Local Docker Verification
+
+```bash
+docker build -t deepshield-ai .
+docker run -p 10000:10000 -e PORT=10000 deepshield-ai
+```
+
+Then open `http://localhost:10000` (and verify `http://localhost:10000/api/health`).
+
+---
+
 ## Integrating a Pretrained Deepfake Model
 
 By default, DeepShield AI runs its **Baseline Forensic Signal Pipeline** (`baseline_prototype`) because no pretrained deepfake model weights are bundled. To upgrade to neural inference:

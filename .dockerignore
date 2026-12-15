@@ -1,0 +1,26 @@
+# Git & local environment files
+.git
+.gitignore
+.env
+.env.*
+
+# Python virtual environments & caches
+.venv
+venv
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Node dependencies & local frontend build artifacts
+frontend/node_modules
+frontend/dist
+
+# Runtime SQLite databases, temp uploads, and generated demo media
+backend/data/*.db
+backend/data/*.db-wal
+backend/data/*.db-shm
+backend/temp_uploads/*
+backend/demo_assets/*
+!backend/data/.gitkeep
+!backend/temp_uploads/.gitkeep
+!backend/demo_assets/.gitkeep

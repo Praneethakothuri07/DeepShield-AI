@@ -15,8 +15,19 @@ DEMO_ASSETS_DIR.mkdir(parents=True, exist_ok=True)
 WEIGHTS_DIR.mkdir(parents=True, exist_ok=True)
 
 DB_PATH = Path(os.getenv("DEEPSHIELD_DB_PATH", str(DATA_DIR / "deepshield.db")))
+DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+
 MODEL_WEIGHTS_PATH = Path(
     os.getenv("DEEPSHIELD_MODEL_PATH", str(WEIGHTS_DIR / "deepfake_detector.pt"))
+)
+
+_default_static = BASE_DIR / "static"
+_local_vite_dist = BASE_DIR.parent / "frontend" / "dist"
+FRONTEND_DIST_DIR = Path(
+    os.getenv(
+        "DEEPSHIELD_FRONTEND_DIST",
+        str(_default_static if _default_static.exists() else _local_vite_dist),
+    )
 )
 
 # File security constraints
@@ -48,6 +59,9 @@ CORS_ORIGINS = [
     ).split(",")
     if origin.strip()
 ]
+_render_url = os.getenv("RENDER_EXTERNAL_URL", "").strip()
+if _render_url and _render_url not in CORS_ORIGINS:
+    CORS_ORIGINS.append(_render_url)
 
 APP_NAME = "DeepShield AI"
 APP_TAGLINE = "Detect Deception. Protect Digital Trust."
